@@ -1,0 +1,8 @@
+payment_type,encoded_value
+credit card,0
+mobile,1
+cash,2
+prcard,3
+unknown,4
+no charge,5
+dispute,6

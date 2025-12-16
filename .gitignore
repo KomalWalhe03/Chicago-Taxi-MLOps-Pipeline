@@ -1,0 +1,23 @@
+# Ì¥ê Secrets
+*.pem
+*.key
+.env
+
+# Ì∑™ Virtual environments
+.venv/
+venv/
+
+# Ì≥ä MLflow artifacts
+mlruns/
+
+# Ìª† IDE
+.vscode/
+*.code-workspace
+
+# Ì∞ç Python cache
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+
