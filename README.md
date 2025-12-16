@@ -1,5 +1,3 @@
-##  Full README.md 
-
 # 🚕 Chicago Taxi Fare Prediction — End-to-End MLOps Project
 
 ## 📌 Project Overview
@@ -17,7 +15,7 @@ The system covers:
 
 ---
 
-##**1.** 📂 Dataset
+### **1. 📂 Dataset**
 
 * **Source:** Chicago Taxi Trips (public dataset)
 * **Rows:** ~70K
@@ -28,9 +26,9 @@ The dataset is **public, legally usable**, and contains sufficient temporal info
 
 ---
 
-##**2.** 🧹 Data Cleaning & Feature Engineering
+### **2. 🧹 Data Cleaning & Feature Engineering**
 
-We implemented a robust cleaning pipeline (`clean.py`) that:
+Implemented a robust cleaning pipeline (`clean.py`) that:
 1. **Handled Missing Values:** Dropped rows with critical missing data.
 2. **Leakage Prevention:** Removed `fare`, `tips`, `tolls`, and `extras` columns *before* training to prevent data leakage.
 3. **Feature Engineering:** Extracted `hour`, `day_of_week`, and `is_weekend` from timestamps.
@@ -39,7 +37,7 @@ We implemented a robust cleaning pipeline (`clean.py`) that:
 
 ---
 
-##**3.** ⏱️ Time-Based Data Splitting
+### **3. ⏱️ Time-Based Data Splitting**
 
 The dataset was sorted chronologically and split as follows:
 
@@ -48,9 +46,9 @@ The dataset was sorted chronologically and split as follows:
 * **Test:** Final 30%
 
 ---
-##**4.** Model Selection & Development
+### **4. Model Selection & Development**
 
-###**4.1** 🤖 AutoML & Model Selection Analysis
+**4.1 🤖 AutoML & Model Selection Analysis**
 
 * **Tool:** H2O AutoML
 * **Purpose:** To identify the best performing algorithms. 
@@ -62,7 +60,7 @@ The dataset was sorted chronologically and split as follows:
 ![Top 3 Model](images/Top_3_Models.png)
 ---
 
-###**4.2** 🛠 Manual Model Training
+ **4.2 🛠 Manual Model Training**
 
 Three standalone training scripts were written:
 
@@ -78,7 +76,7 @@ All training scripts were executed on a local host environment and all runs were
 
 ---
 
-##**5.** ☁️ Remote MLflow Tracking Setup
+### **5. ☁️ Remote MLflow Tracking Setup**
 
 To simulate a production-style workflow, a remote MLflow setup was used:
 
@@ -91,7 +89,7 @@ This setup allows experiments and models to be tracked in one place, making comp
 
 ---
 
-##**6.** 🏆 Model Registry & Champion Selection
+### **6. 🏆 Model Registry & Champion Selection**
 
 * All three trained models were registered in **MLflow Model Registry** for version control and stage management.
 
@@ -117,7 +115,7 @@ The **GBM model** was selected as the **Champion** because:
 
 **Figure 6.1:** Comparison of the top three models based on RMSE, MAE, and R².
 
-![Top 3 models comparison] (images/Comparison_table.png)
+![Top 3 models comparison](images/Comparison_table.png)
 
 **Figure 6.2:** MLflow Model Registry showing registered models and their versions.
 
@@ -125,7 +123,7 @@ The **GBM model** was selected as the **Champion** because:
 
 ---
 
-##**7.** 🚀 FastAPI Deployment
+### **7. 🚀 FastAPI Deployment**
 
 A FastAPI application was built to serve models from MLflow and to dynamically load artifacts from the S3 bucket.
 
@@ -176,7 +174,7 @@ A FastAPI application was built to serve models from MLflow and to dynamically l
 
 ---
 
-##**8.** 📊 Model Drift Analysis
+### **8. 📊 Model Drift Analysis**
 
 A newer timeframe of data (2024) was used to simulate production traffic and compared against the training baseline (2023).
 
@@ -197,7 +195,7 @@ A newer timeframe of data (2024) was used to simulate production traffic and com
 * No statistically significant performance drift detected likely because the fundamental relationship between trip duration/distance and total fare remained stable between 2023 and 2024.
 * Although MAE increased slightly during the production period, it remained within NannyML’s statistical control limits.
 
-** Conclusion>** The deployed model demonstrates stable behavior in production with no significant data or performance drift detected during the monitored timeframe.
+**Conclusion:** The deployed model demonstrates stable behavior in production with no significant data or performance drift detected during the monitored timeframe.
 
 
 ### Summary
@@ -210,7 +208,7 @@ The absence of drift indicates:
 
 ---
 
-## 📦 Project Structure
+### 📦 Project Structure
 
 ```
 ├── MLPROJECT (VS Code Workspace) 
@@ -255,7 +253,7 @@ The absence of drift indicates:
 
 ---
 
-## **⚙️ Environment & Dependency Management**
+### **⚙️ Environment & Dependency Management**
 
 * This project was developed entirely using a **UV-based Python environment**, as required.
 * All scripts were executed using a UV-managed environment via the VS Code integrated terminal.
@@ -268,9 +266,9 @@ This ensures full reproducibility and compliance with the course MLOps workflow 
 
 ---
 
-## **▶️ How to Run the Project (Command Line)**
+### **▶️ How to Run the Project (Command Line)**
 
-### **1️⃣ Create and Sync the UV Environment**
+* Create and Sync the UV Environment
 
 ```bash
 
@@ -278,10 +276,10 @@ uv venv             # Create virtual environment
 uv sync		       # Install dependencies
 uv add mlflow      # Add dependency
 uv run python src/clean.py  # Run scripts
-
+```
 ---
 
-## **☁️ Connecting to AWS EC2 & Starting the Remote MLflow Server**
+### **☁️ Connecting to AWS EC2 & Starting the Remote MLflow Server**
 
 * From the project root directory, run:
 
@@ -320,10 +318,10 @@ uvicorn src.fast_api_App:app --host 0.0.0.0 --port 8000
 
 # Opens the Swagger UI to test prediction endpoints
 http://<EC2_PUBLIC_IP>:8000/docs
-
+```
 ---
 
-## ✅ Key Takeaways
+### **✅ Key Takeaways**
 
 * Built a **realistic MLOps pipeline**
 * Used **industry-standard tools**
@@ -331,7 +329,7 @@ http://<EC2_PUBLIC_IP>:8000/docs
 
 ---
 
-## Note:
+###  **Note:**
 
 * Screenshots and comparison tables are included for documentation.
 * Note: Subfolders such as metrics files, drift reports, and screenshots contain generated artifacts and visual evidence and are intentionally summarized here for clarity.
@@ -339,7 +337,7 @@ http://<EC2_PUBLIC_IP>:8000/docs
 
 ---
 
-**Team Members:** 
+### **Team Members:** 
 * Sai Sindhu Simhadri
 * Komal Walhe, 
 * Keerthana Bellam
@@ -348,6 +346,6 @@ http://<EC2_PUBLIC_IP>:8000/docs
 
 ---
 
-🧠 Reflection
+### **🧠 Reflection**
 
 This project helped us understand how to build a complete **end-to-end MLOps pipeline** going beyond just model training. We gained hands-on experience with time-based data splitting, model tracking, versioning, and deployment using MLflow and FastAPI. Setting up remote infrastructure on AWS EC2 with S3 and PostgreSQL taught us how real-world ML systems are managed at scale. The drift analysis highlighted the importance of continuously monitoring data and model performance in production. Overall, this project successfully bridged machine learning theory with **practical, production-ready MLOps workflows**.
