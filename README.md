@@ -1,6 +1,6 @@
 # Chicago Taxi Fare Prediction — End-to-End MLOps Pipeline
 
-## 👤 My Contributions (Resume Alignment)
+## 👤 My Contributions 
 **Role:** MLOps Architect & Cloud Engineer
 * **AWS Architecture:** Architected the full-cycle MLOps pipeline on **AWS EC2**, configuring **S3** for artifact storage and **PostgreSQL** for metadata management.
 * **Model Evaluation:** Engineered the **Champion-Challenger** evaluation system using **H2O AutoML**, selecting the Gradient Boosting (GBM) model as the production champion.
